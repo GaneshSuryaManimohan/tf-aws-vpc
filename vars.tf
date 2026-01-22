@@ -42,3 +42,55 @@ variable "public_subnet_tags" {
   type = map
   default = {}
 }
+
+#### Private Subnet CIDRs
+variable "private_subnet_cidrs" {
+  type = list
+  validation {
+    condition = length(var.private_subnet_cidrs) == 2
+    error_message = "Please enter 2 valid private subnet CIDRs"
+  }
+}
+
+#### Tags for Private Subnets
+variable "private_subnet_tags" {
+  type = map
+  default = {}
+}
+
+#### Database Subnet CIDRs
+variable "database_subnet_cidrs" {
+  type = list
+  validation {
+    condition = length(var.database_subnet_cidrs) == 2
+    error_message = "Please enter 2 valid database subnet CIDRs"
+  }
+}
+
+#### Tags for Database Subnets
+variable "database_subnet_tags" {
+  type = map
+  default = {}
+}
+
+#### Tags for NAT Gateway
+variable "nat_gateway_tags" {
+  type = map
+  default = {}
+}
+
+#### Tags for Public Route Table
+variable "public_route_table_tags" {
+  type = map
+  default = {}
+}
+
+variable "private_route_table_tags" {
+  type = map
+  default = {}
+}
+
+variable "database_route_table_tags" {
+  type = map
+  default = {}
+}
