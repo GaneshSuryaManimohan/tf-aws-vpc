@@ -75,6 +75,18 @@ resource "aws_subnet" "database" { # first name is database[0], second name is d
   )
 }
 
+#### Create DB Subnet Group ####
+resource "aws_db_subnet_group" "default" {
+  name = "${local.resource_name}-db-subnet-group"
+  subnet_ids = aws_subnet.database[*].id
+  tags = merge(
+    var.common_tags,
+    {
+        Name = "${local.resource_name}-db-subnet-group"
+    }
+  )
+}
+
 #### Allocate Elastic IP for NAT Gateway ####
 resource "aws_eip" "nat" {
   domain = "vpc"

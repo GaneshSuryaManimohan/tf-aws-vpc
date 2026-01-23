@@ -85,12 +85,30 @@ variable "public_route_table_tags" {
   default = {}
 }
 
+#### Tags for Private Route Table
 variable "private_route_table_tags" {
   type = map
   default = {}
 }
 
+#### Tags for Database Route Table
 variable "database_route_table_tags" {
+  type = map
+  default = {}
+}
+
+#### VPC Peering Variables ####
+variable "is_peering_required" {
+  type = bool
+  default = false
+}
+
+variable "target_vpc_id" {
+  type = string
+  default = ""
+}
+
+variable "vpc_peering_tags" {
   type = map
   default = {}
 }
